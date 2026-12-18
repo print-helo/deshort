@@ -9,6 +9,10 @@ function updateUI(enabled) {
 
 // Load saved state (default: true)
 chrome.storage.local.get({ enabled: true }, (data) => {
+  if (chrome.runtime.lastError) {
+    updateUI(true);
+    return;
+  }
   updateUI(data.enabled);
 });
 
@@ -16,6 +20,11 @@ chrome.storage.local.get({ enabled: true }, (data) => {
 toggle.addEventListener("change", () => {
   const enabled = toggle.checked;
   chrome.storage.local.set({ enabled }, () => {
+    if (chrome.runtime.lastError) {
+      // Saving failed: put the switch back to match what is actually stored
+      updateUI(!enabled);
+      return;
+    }
     updateUI(enabled);
   });
 });

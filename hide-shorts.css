@@ -1,9 +1,9 @@
 /* 1. Hide Shorts shelves on Home, Search, and Watch pages */
 html.no-shorts-enabled ytd-reel-shelf-renderer,
+html.no-shorts-enabled ytm-reel-shelf-renderer,
 html.no-shorts-enabled ytd-rich-shelf-renderer[is-shorts],
 html.no-shorts-enabled ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
-html.no-shorts-enabled ytd-rich-section-renderer:has(a[href^="/shorts/"]),
-html.no-shorts-enabled ytd-rich-section-renderer:has(yt-icon path[fill="red"]) {
+html.no-shorts-enabled ytd-rich-section-renderer:has(a[href^="/shorts/"]) {
   display: none !important;
 }
 
@@ -12,12 +12,16 @@ html.no-shorts-enabled ytd-video-renderer:has(a[href^="/shorts/"]),
 html.no-shorts-enabled ytd-grid-video-renderer:has(a[href^="/shorts/"]),
 html.no-shorts-enabled ytd-rich-item-renderer:has(a[href^="/shorts/"]),
 html.no-shorts-enabled ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.no-shorts-enabled yt-lockup-view-model:has(a[href^="/shorts/"]),
 html.no-shorts-enabled ytm-shorts-lockup-view-model,
 html.no-shorts-enabled ytm-shorts-lockup-view-model-v2 {
   display: none !important;
 }
 
-/* 3. Hide the "Shorts" tab in the Left Sidebar (Expanded & Mini) */
+/* 3. Hide the "Shorts" entry in the Left Sidebar (Expanded & Mini).
+   Matching the link address (not the title) also works in other languages. */
+html.no-shorts-enabled ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.no-shorts-enabled ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
 html.no-shorts-enabled ytd-guide-entry-renderer:has(a[title="Shorts"]),
 html.no-shorts-enabled ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
   display: none !important;

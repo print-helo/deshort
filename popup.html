@@ -84,17 +84,23 @@
     input:checked + .slider::before {
       transform: translateX(18px);
     }
+
+    /* Visible outline for keyboard users (Tab key) */
+    input:focus-visible + .slider {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
   <div class="row">
-    <span class="title">No Shorts Anywhere</span>
-    <label class="switch" aria-label="Toggle YouTube Shorts blocker">
-      <input type="checkbox" id="toggle" />
+    <span class="title" id="title">No Shorts Anywhere</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle" aria-labelledby="title" />
       <span class="slider"></span>
     </label>
   </div>
-  <div id="status" class="status">Shorts are hidden</div>
+  <div id="status" class="status" aria-live="polite">Shorts are hidden</div>
 
   <script src="popup.js"></script>
 </body>
