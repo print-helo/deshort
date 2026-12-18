@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "No Shorts Anywhere",
+  "version": "1.1",
+  "description": "Completely hides YouTube Shorts from Home, Search, Subscriptions, Sidebar, and redirects /shorts/ links.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "No Shorts Anywhere"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "css": ["hide-shorts.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
